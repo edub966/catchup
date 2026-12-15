@@ -433,6 +433,14 @@ input:focus {
   background: #f0ebe3;
 }
 
+/* Pin each workspace section to its row so hiding the banner or composer
+   does not shift the tab bar into the stretching 1fr row. */
+.workspace > .chat-strip { grid-row: 1; }
+.workspace > .catchup-banner { grid-row: 2; }
+.workspace > .views { grid-row: 3; }
+.workspace > .composer { grid-row: 4; }
+.workspace > .bottom-nav { grid-row: 5; }
+
 .chat-strip {
   position: relative;
   z-index: 5;
