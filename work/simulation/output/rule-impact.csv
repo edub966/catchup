@@ -1,46 +1,51 @@
 id,label,category,delta,truePositive,falsePositive,falseNegative,trueNegative
-logistics.supplies,Mentions supplies or things to bring,logistics,25,170,199,6,73
-logistics.direct-supply-command,"Directly asks people to bring, wear, or grab a concrete object",logistics,28,149,199,6,73
+logistics.supplies,Mentions supplies or things to bring,logistics,25,176,199,0,73
+logistics.direct-supply-command,"Directly asks people to bring, wear, or grab a concrete object",logistics,28,155,199,0,73
 question.intent,Asks a planning or logistics question,question,10,109,100,35,1073
 question.event-context,"Asks a question about an event, plan, object, or location",question,8,5,100,2,379
 commitment.availability,Shares concrete availability or commitment,plan,22,0,97,0,188
 request.object-action,Combines a request phrase with a concrete object or responsibility,request,10,276,95,14,2
 request.can-someone,Asks whether someone can handle something concrete,request,24,116,95,17,92
 request.bring-supplies,Asks someone to bring specific supplies,request,14,93,95,0,0
-time.relative,"Mentions today, tonight, tomorrow, or this week",event,8,320,10,52,294
-logistics.transport,"Mentions rides, drivers, buses, or transportation",logistics,20,197,10,21,190
-event.social-anchor,"Mentions a social, club, class, team, or roommate domain",event,12,564,5,21,723
+time.relative,"Mentions today, tonight, tomorrow, or this week",event,8,324,10,48,294
+logistics.transport,"Mentions rides, drivers, buses, or transportation",logistics,20,207,10,11,190
+event.social-anchor,"Mentions a social, club, class, team, or roommate domain",event,12,579,5,6,723
 plan.leaving-meeting,Asks about when or where people are meeting or leaving,plan,20,0,5,0,159
-structure.concrete-details,Has enough concrete detail to be useful later,plan,8,694,0,16,64
-time.explicit,Mentions a specific time,event,12,496,0,156,62
-event.concrete-time,Combines domain language with concrete time information,event,16,457,0,3,64
-deadline.explicit,Mentions an explicit deadline,deadline,32,413,0,21,56
-deadline.date-context,Combines deadline language with a date or time,deadline,18,386,0,9,56
+structure.concrete-details,Has enough concrete detail to be useful later,plan,8,704,0,6,64
+time.explicit,Mentions a specific time,event,12,589,0,63,62
+event.concrete-time,Combines domain language with concrete time information,event,16,460,0,0,64
+deadline.explicit,Mentions an explicit deadline,deadline,32,432,0,2,56
+deadline.date-context,Combines deadline language with a date or time,deadline,18,394,0,1,56
 deadline.payment,"Mentions payment, tickets, dues, bills, or deliverables",deadline,18,379,0,1,110
-domain.action-time,Combines domain language with an action and time or location,event,12,360,0,3,64
-announcement.change,"Announces a change, move, cancellation, or reminder",announcement,30,353,0,9,1
-change.concrete-context,"Combines a change or cancellation with event, location, or time context",announcement,24,353,0,9,0
+domain.action-time,Combines domain language with an action and time or location,event,12,363,0,0,64
+announcement.change,"Announces a change, move, cancellation, or reminder",announcement,30,362,0,0,1
+change.concrete-context,"Combines a change or cancellation with event, location, or time context",announcement,24,362,0,0,0
 deadline.object-context,Combines deadline language with a concrete payment or deliverable object,deadline,18,348,0,0,0
-time.weekday,Mentions a weekday or date,event,7,261,0,1,156
+time.weekday,Mentions a weekday or date,event,7,262,0,0,156
+event.starts-time,"Gives a start, doors, set, load-in, or reservation time",event,28,233,0,20,3
+request.concrete-need,"Asks for a specific person, item, or help",request,28,225,0,41,2
 announcement.date-context,Combines an announcement with date or time details,announcement,14,224,0,0,0
-event.starts-time,"Gives a start, doors, set, load-in, or reservation time",event,28,214,0,39,3
-request.concrete-need,"Asks for a specific person, item, or help",request,28,186,0,80,2
-normalization.alias,"Uses recognized slang, typo, or abbreviation aliases",plan,4,163,0,19,245
-event.meeting-time,"Gives a meeting, chapter, practice, shift, or event time",event,24,102,0,7,59
+rank.template-model,"Fitted ranking evidence: rule:deadline.explicit, rule:time.explicit, word:by",noise,15,169,0,39,0
+normalization.alias,"Uses recognized slang, typo, or abbreviation aliases",plan,4,167,0,15,245
+event.meeting-time,"Gives a meeting, chapter, practice, shift, or event time",event,24,107,0,2,59
+event.arrival-departure,Gives arrival or departure timing,event,34,70,0,5,0
 logistics.supply-context,"Combines bring, wear, or grab with a concrete object and context",logistics,12,68,0,0,0
-announcement.room-location-update,Gives a room or location update,announcement,55,61,0,2,0
-event.arrival-departure,Gives arrival or departure timing,event,34,47,0,28,0
+announcement.room-location-update,Gives a room or location update,announcement,55,63,0,0,0
+request.help-needed,Mentions needing people to help,request,10,56,0,7,0
 request.urgent-tonight,Combines a concrete request with tonight or tomorrow,request,12,41,0,7,0
-logistics.sober-drivers,Mentions sober drivers,logistics,30,35,0,3,0
+cal.rendezvous,Gives a meeting point and time,event,67,41,0,0,0
+logistics.sober-drivers,Mentions sober drivers,logistics,30,38,0,0,0
+cal.staffing,Specifies staffing and time,request,56,36,0,0,0
 logistics.uber-count,Mentions needing one more person for a ride,logistics,20,32,0,0,0
-event.compact-production-times,"Gives compact soundcheck, load-in, doors, or set times",event,50,28,0,2,0
-request.help-needed,Mentions needing people to help,request,10,24,0,39,0
+event.compact-production-times,"Gives compact soundcheck, load-in, doors, or set times",event,50,29,0,1,0
+cal.submission,Specifies a handoff and cutoff,deadline,65,20,0,0,0
+cal.departure,Gives an opening or departure time,event,29,19,0,0,0
 logistics.transport-question,Asks who can drive or handle a ride,logistics,12,10,0,0,0
+noise.vague-short,Short vague message without concrete details,noise,-12,2,0,2,1204
 request.ticket-availability,Asks about available tickets or wristbands,request,18,0,0,0,92
 noise.ticket-availability-not-deadline,Asks about ticket availability without a deadline,noise,-25,0,0,0,92
 noise.one-word,One-word or very short reply,noise,-18,0,0,0,632
 noise.laughter,Laughter-only message,noise,-35,0,0,0,114
-noise.vague-short,Short vague message without concrete details,noise,-12,0,0,4,1204
 noise.hype-only,Hype or joke without plan details,noise,-24,0,0,0,765
 noise.important-word-joke,Uses important-looking words in a joke or idiom,noise,-38,0,0,0,756
 noise.casual-reply,Casual reply with no actionable detail,noise,-28,0,0,0,354

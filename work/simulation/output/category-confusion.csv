@@ -8,13 +8,13 @@ plan,question,0
 plan,logistics,0
 plan,noise,1
 event,plan,0
-event,event,290
+event,event,309
 event,request,0
 event,deadline,0
 event,announcement,8
 event,question,0
 event,logistics,1
-event,noise,58
+event,noise,39
 request,plan,0
 request,event,0
 request,request,429
