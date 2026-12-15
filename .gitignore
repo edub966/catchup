@@ -13,3 +13,6 @@ work/simulation/*.sqlite-wal
 
 .DS_Store
 Thumbs.db
+
+# Pilot audit exports can contain real chat text
+catchup-audit*.json

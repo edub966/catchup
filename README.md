@@ -8,6 +8,22 @@ The product bet is simple:
 
 CatchUp should feel like a real social group chat first. The scoring system, Important feed, Catch Up view, and audit tools exist to prove whether the app can find what mattered inside messy conversation.
 
+![CatchUp chat view and Important feed on a 390 px mobile viewport](./docs/catchup-chat-and-important.png)
+
+*Local demo with two demo users. Left: the group chat; the deadline message is tagged as high signal. Right: the Important feed with the matched rules. In this run the "library at 3:30 tomorrow" plan was not promoted, which is the kind of miss the audit workflow is meant to catch.*
+
+## Results at a glance
+
+Important-feed cutoff 65, all data synthetic. Human pilot results are pending.
+
+| Evaluation | What it measures | Rules only | Rules + ranking |
+|---|---|---:|---:|
+| Group-held-out validation (4 folds, 1,039 eligible rows) | Second stage on groups and templates excluded from its fit | baseline | +26 true positives, +0 false positives |
+| Full synthetic replay (4,960 messages, includes ranking training data) | Precision / recall | 86.6% / 82.1% | 87.3% / 87.6% |
+| Separately authored challenge threads (56 messages) | Precision / recall | 90.0% / 75.0% | 90.0% / 75.0% |
+
+"Rules only" is the calibrated first pass. Only the held-out row isolates what the ranking model adds on data it did not train on. The full replay is optimistic because its templates trained the ranking model. Details: [RESULTS.md](./scripts/calibration/RESULTS.md).
+
 ## Message scoring calibration
 
 CatchUp combines explainable rules with a small logistic model for borderline messages. On the 4,960-message synthetic replay, the summer rules found 1,324 important messages, the first calibration found 1,382, and the ranked scorer found 1,474. Each surfaced 214 false positives. The replay supplied training templates for the second stage. Across four group-held-out folds with overlapping normalized templates excluded, the ranking stage found 26 more important messages with no additional false positives. The separate eight-thread challenge stayed at 18 of 24 important messages and two false positives. Human pilot results are pending.
@@ -136,6 +152,13 @@ Recommended alpha setup:
 5. Let enough messages accumulate before judging the Important and Catch Up tabs.
 6. Have an internal auditor review `/audit.html` after sessions and label messages as important or not important.
 7. Export audit JSON from the audit page and compare manual labels against scores.
+
+Before scoring a pilot:
+
+- Get testers' consent before keeping any chat text, and keep exports out of the repository (`catchup-audit*.json` is git-ignored).
+- Rate messages in `/audit.html` as `Important` or `Not important`; unrated rows are ignored by the evaluator.
+- Run `npm run evaluate -- /path/to/catchup-audit.json` and record the "Manual audit" rows next to the date, number of groups, and number of raters.
+- Report pilot numbers separately from the synthetic results above.
 
 For now, do not optimize around a single tester reaction. The useful data is repeated patterns: consistent false positives, consistent false negatives, confusing categories, and missing slang/domain language.
 

@@ -923,7 +923,7 @@ function evaluate(scoredRows) {
   return {
     seed: SEED,
     generatedAt: new Date().toISOString(),
-    databasePath: DB_PATH,
+    databasePath: path.relative(path.join(__dirname, "..", ".."), DB_PATH).split(path.sep).join("/"),
     importantThreshold: IMPORTANT_THRESHOLD,
     catchupThreshold: CATCHUP_THRESHOLD,
     counts: {
@@ -1341,6 +1341,8 @@ function writeReport(scoredRows, evaluation) {
     "# CatchUp Algorithm Simulation Evaluation",
     "",
     "## Executive Summary",
+    "",
+    "> Scope: this replay scores synthetic messages with the current scorer, including the second-stage ranking model. That model's training templates came from this replay, so these numbers are not held-out results. See [RESULTS.md](../../../scripts/calibration/RESULTS.md) for the group-held-out comparison. Real-user pilot results are pending.",
     "",
     "Sprint 3.5 materially improved the rule-based scorer. The wide-net language layer expanded normalization, slang/typo handling, social-domain dictionaries, phrase families, combo rules, and false-positive guards. The result is not just a bigger test set; it is a harder test set with substantially better recall while preserving the precision target.",
     "",
